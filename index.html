@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Dreams by DV8 Hotel, Surulere, Lagos | Design concept by PT Digital Studio</title>
+    <meta
+      name="description"
+      content="Design concept for the Dreams by DV8 Hotel website: rooms with rates, online booking, Stardom Rooftop Lounge and Dreams Restaurant in Surulere, Lagos."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#F6F7F9" />
+    <link rel="preload" href="fonts/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <div class="strip">
+      <div class="wrap">
+        <span
+          ><b>Design concept</b> by PT Digital Studio for Dreams by DV8. This is not the hotel's live
+          website.</span
+        >
+        <button type="button" id="notesBtn" aria-pressed="false">Show design notes</button>
+      </div>
+    </div>
+
+    <header class="head">
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label="Dreams by DV8 Hotel and Suites, home">
+          <span class="brand-name" id="brandText">Dreams by DV8</span>
+          <span class="brand-sub" id="brandSub">Hotel &amp; Suites, Surulere</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="#rooms">Rooms</a><a href="#rooftop">Rooftop</a><a href="#restaurant">Restaurant</a
+          ><a href="#visit">Visit</a>
+        </nav>
+        <a class="head-call num" href="tel:+2349041111120">+234 904 111 1120</a>
+        <button
+          class="head-sum"
+          type="button"
+          data-book
+          id="headSum"
+         
+        ></button>
+        <button class="btn" type="button" data-book>Check availability</button>
+        <button
+          class="menu-btn"
+          type="button"
+          id="menuBtn"
+          aria-expanded="false"
+          aria-controls="mnav"
+          aria-label="Menu"
+        >
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M2 6h16M2 14h16" />
+          </svg>
+        </button>
+      </div>
+      <nav class="mnav" id="mnav" aria-label="Mobile">
+        <a href="#rooms">Rooms</a><a href="#rooftop">Rooftop lounge</a><a href="#restaurant">Restaurant</a
+        ><a href="#visit">Visit</a><a href="tel:+2349041111120">Call the hotel</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="hero" data-mode="day" aria-labelledby="h1">
+        <div class="hero-grid">
+          <div class="hero-stage">
+            <img
+              class="day"
+              src="img/room-queen-city-view.jpg"
+              data-hi="https://dreamsbydv8hotel.com/wp-content/uploads/2025/05/queen-City.jpeg"
+              alt="A Queen City View room by day: white bed, tall windows and the Surulere skyline beyond the balcony"
+              fetchpriority="high"
+            />
+            <img
+              class="night"
+              src="img/room-night.jpg"
+              data-hi="https://dreamsbydv8hotel.com/wp-content/uploads/2025/05/IMG-20250521-WA0016.jpg"
+              alt="A room after dark: a wide white bed with four pillows, warm lamps and city artwork on the walls"
+            />
+          </div>
+          <div class="hero-panel">
+            <h1 id="h1"><span>Sleep above the city.</span><span>Dine among the stars.</span></h1>
+            <p class="lead hero-side">
+              A boutique hotel on Adelabu Street in Surulere, with a rooftop lounge and a restaurant under the
+              same roof.
+            </p>
+            <div class="hero-side">
+              <div class="mode" role="group" aria-label="See the hotel by day or by night">
+                <button type="button" data-mode-btn="day" aria-pressed="true">Day</button>
+                <button type="button" data-mode-btn="night" aria-pressed="false">Night</button>
+              </div>
+              <p class="mode-note" id="modeNote" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+        <div class="book">
+          <div class="wrap">
+            <form class="slab" id="slab" novalidate aria-label="Check availability">
+              <div class="field"><label for="ci">Check-in</label><input type="date" id="ci" required /></div>
+              <div class="field"><label for="co">Check-out</label><input type="date" id="co" required /></div>
+              <div class="field">
+                <span class="lab" id="adLab">Adults</span>
+                <div class="stepper" role="group" aria-labelledby="adLab">
+                  <button type="button" data-step="adults" data-d="-1" aria-label="Fewer adults">
+                    &minus;</button
+                  ><output id="adOut">2</output
+                  ><button type="button" data-step="adults" data-d="1" aria-label="More adults">+</button>
+                </div>
+              </div>
+              <div class="field">
+                <span class="lab" id="chLab">Children</span>
+                <div class="stepper" role="group" aria-labelledby="chLab">
+                  <button type="button" data-step="children" data-d="-1" aria-label="Fewer children">
+                    &minus;</button
+                  ><output id="chOut">0</output
+                  ><button type="button" data-step="children" data-d="1" aria-label="More children">+</button>
+                </div>
+              </div>
+              <div class="go"><button class="btn" type="submit">Check availability</button></div>
+              <p class="slab-msg" id="slabMsg" role="alert"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec sec-alt" id="rooms" aria-labelledby="rooms-h">
+        <div class="wrap">
+          <aside class="note">
+            <b>Design note.</b> Dates, guests and one button sit on the first screen, and every room shows its
+            nightly rate in the strip under the photo. The rates are the ones on your current room pages.
+            Families and groups book here too: the form works out how many rooms they need.
+          </aside>
+          <div class="sec-head">
+            <h2 id="rooms-h">Rooms and rates</h2>
+            <p class="lead">
+              Every room has a rainfall shower, smart IPTV, Wi-Fi and room service around the clock.
+            </p>
+          </div>
+          <div class="trip" role="group" aria-label="What brings you to Surulere?">
+            <span class="trip-q">What brings you to Surulere?</span>
+            <button class="chip" type="button" data-trip="work" aria-pressed="false">A work trip</button>
+            <button class="chip" type="button" data-trip="two" aria-pressed="false">A weekend for two</button>
+            <button class="chip" type="button" data-trip="night" aria-pressed="false">
+              A night at Stardom
+            </button>
+            <button class="chip" type="button" data-trip="family" aria-pressed="false">
+              Family or a celebration
+            </button>
+          </div>
+          <div class="stage">
+            <div class="stage-photo" id="sPhoto"></div>
+            <div class="stage-body" id="sText" aria-live="polite">
+              <p class="stage-pick" id="sPick"></p>
+              <h3 id="sName"></h3>
+              <p id="sDesc"></p>
+              <div class="stage-foot">
+                <div><span class="amt num" id="sAmt"></span><small id="sSub"></small></div>
+                <button class="btn" type="button" id="sBook">Book this room</button>
+              </div>
+            </div>
+          </div>
+          <div class="rail" id="rail" role="tablist" aria-label="All rooms"></div>
+          <p class="rooms-foot">
+            Rates are per room, per night, in naira. A second King City View room is also available on
+            request.
+          </p>
+        </div>
+      </section>
+
+      <section class="sec band" id="evening" aria-labelledby="eve-h">
+        <div class="wrap">
+          <aside class="note">
+            <b>Design note.</b> One photograph stays in place while the three chapters scroll past it, so the
+            restaurant and the rooftop read as one evening. The rooftop status and the highlighted row read
+            the Lagos clock.
+          </aside>
+          <div class="sec-head">
+            <h2 id="eve-h">Dinner downstairs, the rooftop after</h2>
+            <p class="lead">
+              The restaurant and Stardom Rooftop Lounge are in the same building as your room.
+            </p>
+          </div>
+          <div class="ch-grid">
+            <div class="ch-frame" id="chFrame" aria-hidden="true">
+              <img
+                class="on"
+                src="img/restaurant.jpg"
+                data-hi="https://dreamsbydv8hotel.com/wp-content/uploads/2025/06/IMG-20250606-WA0047.jpg"
+                alt=""
+              />
+              <img
+                src="img/rooftop-day.jpg"
+                data-hi="https://dreamsbydv8hotel.com/wp-content/uploads/2025/06/IMG-20250607-WA0009.jpg"
+                alt=""
+              />
+              <img
+                src="img/rooftop-night.jpg"
+                data-hi="https://dreamsbydv8hotel.com/wp-content/uploads/2025/06/IMG-20250607-WA0007.jpg"
+                alt=""
+              />
+              <div class="ch-dots"><i class="on"></i><i></i><i></i></div>
+            </div>
+            <div class="ch-list">
+              <article class="ch" id="restaurant">
+                <div class="ch-photo">
+                  <img
+                    alt="Dreams Restaurant: palm planters, wooden tables and a pink neon sign reading Cocktails and Dreams"
+                  />
+                </div>
+                <h3>Dreams Restaurant and Bar</h3>
+                <p class="lead">
+                  Nigerian classics and international plates, cocktails mixed at the bar, and live music every
+                  night.
+                </p>
+                <ul class="rows">
+                  <li>
+                    <b>Two floors</b
+                    ><span>Downstairs for dinner with friends, upstairs for something more private.</span>
+                  </li>
+                  <li>
+                    <b>Private events</b
+                    ><span>Birthdays, proposals and dinner parties, with decoration and custom setups.</span>
+                  </li>
+                </ul>
+                <div class="act">
+                  <a class="btn" href="tel:+2349041111120">Call to reserve a table</a>
+                  <a
+                    class="link"
+                    href="mailto:reservation@dreamsbydv8hotel.com?subject=Private%20event%20enquiry"
+                    >Plan an event</a
+                  >
+                </div>
+              </article>
+              <article class="ch" id="rooftop">
+                <div class="ch-photo">
+                  <img alt="The rooftop by day: white sofas and a view across Surulere rooftops" />
+                </div>
+                <h3>Stardom Rooftop Lounge</h3>
+                <p class="roof-status">
+                  <span class="dot" data-dot></span><span data-status-long>Checking tonight's hours</span>
+                </p>
+                <p class="lead">Cocktails, shisha and small plates above Surulere.</p>
+                <table class="hours" id="hours">
+                  <caption class="sr">
+                    Stardom Rooftop Lounge opening hours
+                  </caption>
+                  <tr data-days="3,4">
+                    <th scope="row">Wednesday and Thursday</th>
+                    <td>3pm to 11pm</td>
+                  </tr>
+                  <tr data-days="5,6,0">
+                    <th scope="row">Friday to Sunday</th>
+                    <td>12 noon to 11pm</td>
+                  </tr>
+                  <tr data-days="1,2">
+                    <th scope="row">Monday and Tuesday</th>
+                    <td>Closed</td>
+                  </tr>
+                </table>
+              </article>
+              <article class="ch" id="afterdark">
+                <div class="ch-photo">
+                  <img alt="The rooftop after dark, lit in purple, green and pink, with the skyline behind" />
+                </div>
+                <h3>After dark</h3>
+                <p class="lead">DJ sets from Wednesday to Sunday's last call, under the open sky.</p>
+                <ul class="rows">
+                  <li><b>Karaoke night</b><span>Every Saturday, 8pm to 10pm.</span></li>
+                  <li><b>VIP bottle service</b><span>And themed DJ nights.</span></li>
+                </ul>
+                <div class="act">
+                  <a
+                    class="btn"
+                    target="_blank"
+                    rel="noopener"
+                    href="https://wa.me/2349039894393?text=Hello%20Stardom%2C%20I%27d%20like%20to%20reserve%20a%20table."
+                    >Reserve a table on WhatsApp</a
+                  >
+                  <a
+                    class="link"
+                    target="_blank"
+                    rel="noopener"
+                    href="https://www.instagram.com/stardom_rooftop_lounge/"
+                    >See it on Instagram</a
+                  >
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec sec-alt" id="hotel" aria-labelledby="hotel-h">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="hotel-h">In the building</h2>
+            <p class="lead">Everything below is inside the hotel, so nobody has to leave to find it.</p>
+          </div>
+          <ul class="amen" id="amen">
+            <li style="--i: 0">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M13 2 5 13.5h6L10 22l9-12.5h-6z" />
+              </svg>
+              <div><b>24/7 electricity</b><span>Power stays on, day and night</span></div>
+            </li>
+            <li style="--i: 1">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 8V6M10 6h4M3 20h18" />
+              </svg>
+              <div><b>Room service</b><span>Around the clock</span></div>
+            </li>
+            <li style="--i: 2">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12" />
+              </svg>
+              <div><b>Gym</b><span>In the building</span></div>
+            </li>
+            <li style="--i: 3">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 21c-4-2-7-5.500-7-9.500 3 0 5.500 1.500 7 4 1.500-2.500 4-4 7-4 0 4-3 7.500-7 9.500zM12 15.500V8M12 8c-1.500-1.200-2-3-1.500-5 2 .8 3 2.600 1.500 5z"
+                />
+              </svg>
+              <div><b>Spa</b><span>Massage treatments</span></div>
+            </li>
+            <li style="--i: 4">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="4" y="3" width="16" height="18" rx="2" />
+                <path d="M10 17V8h3a2.500 2.500 0 0 1 0 5h-3" />
+              </svg>
+              <div><b>Parking</b><span>At the hotel</span></div>
+            </li>
+            <li style="--i: 5">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="8" cy="14" r="4" />
+                <path d="M11 11l9-9M16 6l3 3M14 8l2 2" />
+              </svg>
+              <div><b>Front desk</b><span>Staffed 24 hours</span></div>
+            </li>
+            <li style="--i: 6">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M3 18v2M21 18v2M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"
+                />
+              </svg>
+              <div><b>Housekeeping</b><span>Your room kept fresh</span></div>
+            </li>
+            <li style="--i: 7">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 3l2.600 5.600 6 .700-4.500 4.100 1.300 6-5.400-3.100-5.400 3.100 1.300-6L3.400 9.300l6-.700z"
+                />
+              </svg>
+              <div><b>VIP rooms</b><span>Ask the front desk</span></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sec" id="visit" aria-labelledby="visit-h">
+        <div class="wrap">
+          <aside class="note">
+            <b>Design note.</b> The address itself is the directions link and points to the hotel's real
+            location. Phone and email are one tap each, and the map loads only when a guest asks for it, which
+            keeps the page fast on mobile data.
+          </aside>
+          <h2 class="visit-h" id="visit-h">Find us</h2>
+          <p class="type-moment">
+            <a
+              target="_blank"
+              rel="noopener"
+              href="https://www.google.com/maps/dir/?api=1&destination=30+Adelabu+Street%2C+Surulere%2C+Lagos"
+              >30 Adelabu Street, Surulere</a
+            >
+          </p>
+          <div class="visit-grid">
+            <div>
+              <ul class="contact">
+                <li>
+                  <span>Reservations</span><a class="num" href="tel:+2349041111120">+234 904 111 1120</a>
+                </li>
+                <li>
+                  <span>Email</span
+                  ><a href="mailto:reservation@dreamsbydv8hotel.com">reservation@dreamsbydv8hotel.com</a>
+                </li>
+                <li>
+                  <span>Rooftop lounge, WhatsApp</span
+                  ><a class="num" target="_blank" rel="noopener" href="https://wa.me/2349039894393"
+                    >+234 903 989 4393</a
+                  >
+                </li>
+                <li><span>Front desk</span><b>Open 24 hours</b></li>
+              </ul>
+              <p class="near">
+                On the Lagos Mainland, close to the National Stadium, Teslim Balogun Stadium and the shops on
+                Adeniran Ogunsanya Street.
+              </p>
+            </div>
+            <div class="map" id="map">
+              <svg
+                class="map-ico"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z" />
+                <circle cx="12" cy="9.500" r="2.500" />
+              </svg>
+              <p>30 Adelabu Street, Surulere, Lagos</p>
+              <button class="link" type="button" id="mapBtn">Show the map</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec sec-alt" id="faq" aria-labelledby="faq-h">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2 id="faq-h">Before you book</h2>
+            <p class="lead">The questions guests ask the front desk most, answered here.</p>
+          </div>
+          <div class="faq" id="faqList">
+            <div class="faq-item open">
+              <h3>
+                <button class="faq-q" type="button" aria-expanded="true">
+                  Is the power really on all day?<svg
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 2v14M2 9h14" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq-a">
+                <div>
+                  <p>
+                    Yes. The hotel runs on 24/7 electricity, so the lights, air conditioning and Wi-Fi stay on
+                    through the night.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <h3>
+                <button class="faq-q" type="button" aria-expanded="false">
+                  Is breakfast included?<svg
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 2v14M2 9h14" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq-a">
+                <div>
+                  <p>
+                    Breakfast comes with the Queen City View, Dreams Room, Executive Corporate and Premium
+                    Suite.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <h3>
+                <button class="faq-q" type="button" aria-expanded="false">
+                  Can I book for a family or a group?<svg
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 2v14M2 9h14" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq-a">
+                <div>
+                  <p>
+                    Yes, online. Add your adults and children and the booking form shows how many rooms you
+                    need and the total. The Premium Suite sleeps three adults and a child.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <h3>
+                <button class="faq-q" type="button" aria-expanded="false">
+                  Is there parking?<svg
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 2v14M2 9h14" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq-a">
+                <div><p>Yes, there is parking at the hotel.</p></div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <h3>
+                <button class="faq-q" type="button" aria-expanded="false">
+                  When is the rooftop open?<svg
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 2v14M2 9h14" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq-a">
+                <div>
+                  <p>
+                    Wednesday and Thursday from 3pm to 11pm, and Friday to Sunday from 12 noon to 11pm. It is
+                    closed on Monday and Tuesday.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <h3>
+                <button class="faq-q" type="button" aria-expanded="false">
+                  Can I host an event here?<svg
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 2v14M2 9h14" />
+                  </svg>
+                </button>
+              </h3>
+              <div class="faq-a">
+                <div>
+                  <p>
+                    Yes. The restaurant takes birthdays, proposals and private dinners across two floors, and
+                    the rooftop offers VIP bottle service. Email reservation@dreamsbydv8hotel.com with your
+                    date and guest count.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="note note-end">
+            <b>Design note.</b> A reviews block belongs here on the live site, pulling the hotel's Google
+            rating and latest reviews with names and dates. It is left out of this concept so that nothing is
+            made up.
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-top">
+          <div>
+            <h2 class="statement" id="statement">
+              Sleep above the city. Dine among the stars. Your room is upstairs.
+            </h2>
+            <div class="act"><button class="btn" type="button" data-book>Check availability</button></div>
+          </div>
+          <div class="foot-cols">
+            <div>
+              <h3>Visit</h3>
+              <ul>
+                <li>
+                  <a
+                    target="_blank"
+                    rel="noopener"
+                    href="https://www.google.com/maps/dir/?api=1&destination=30+Adelabu+Street%2C+Surulere%2C+Lagos"
+                    >30 Adelabu Street,<br />Surulere, Lagos</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>Talk to us</h3>
+              <ul>
+                <li><a class="num" href="tel:+2349041111120">+234 904 111 1120</a></li>
+                <li><a href="mailto:reservation@dreamsbydv8hotel.com">Email reservations</a></li>
+                <li>
+                  <a target="_blank" rel="noopener" href="https://wa.me/2349039894393">Rooftop on WhatsApp</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>Explore</h3>
+              <ul>
+                <li><a href="#rooms">Rooms and rates</a></li>
+                <li><a href="#rooftop">Stardom Rooftop Lounge</a></li>
+                <li><a href="#restaurant">Restaurant and bar</a></li>
+                <li><a href="#faq">Before you book</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="foot-base">
+          <span
+            >&copy; <span id="yr">2026</span> Dreams by DV8 Hotel &amp; Suites. Photos and room rates are from
+            dreamsbydv8hotel.com.</span
+          >
+          <span
+            >Concept designed and built by Precious Triumph,
+            <a href="https://precioustriumph.com" target="_blank" rel="noopener">PT Digital Studio</a>.
+            <a href="mailto:designstudio@precioustriumph.com">designstudio@precioustriumph.com</a>, +234 810
+            724 9858</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <div class="mbar" id="mbar">
+      <div><b class="num">₦97,950</b><span>from, per night</span></div>
+      <button class="btn" type="button" data-book>Check availability</button>
+    </div>
+
+    <dialog id="dlg" aria-labelledby="dlgTitle">
+      <div class="sheet">
+        <div class="sheet-head">
+          <div>
+            <h2 id="dlgTitle">Book your stay</h2>
+            <p id="dlgMeta"></p>
+            <button class="link" type="button" id="chg">Change dates or guests</button>
+          </div>
+          <button class="x" type="button" id="dlgClose" aria-label="Close booking">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M1 1l12 12M13 1L1 13" />
+            </svg>
+          </button>
+        </div>
+        <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        <p class="step-label" id="stepLabel">Step 1 of 3: choose a room</p>
+        <div class="sheet-body" id="dlgBody"></div>
+        <div class="sheet-foot" id="dlgFoot">
+          <div class="tot"><b id="totAmt"></b><span id="totSub"></span></div>
+          <div class="btns">
+            <button class="link" type="button" id="backBtn" hidden>Back</button
+            ><button class="btn" type="button" id="nextBtn">Continue</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
